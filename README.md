@@ -165,7 +165,6 @@ The W4A8 implementation and its tooling are organized as follows:
 |------|-------------|
 | `csrc/kernels/common/moe_common.cuh` | Shared device-side helpers (error macros, `fp8` alias, swizzle/descriptor, `wgmma`/`ldmatrix`, barriers) used by both the W8A8 and W4A8 kernels. |
 | `csrc/kernels/fused_moe_w4a8/fused_moe_w4a8_up_down_acc.cu` | The W4A8 fused MoE kernel: INT4→FP8 dequant (`lop3`+`prmt` LUT), W4A8 SMEM layouts, the WGMMA up/down kernel, and the launch/dispatch wrappers. Uses per-row weight scales + per-token activation scales (matches cutlass / v17_w4a8_rtn ckpt layout). |
-| `alpha_moe_python/vllm_integration.py` | Drop-in `AlphaMoeW4A8Method` that subclasses vLLM's `CompressedTensorsW4A8Fp8MoEMethod`, plus `register_alpha_moe_w4a8()` monkey-patch entry. Sidesteps cutlass's `K%256==0 AND I%256==0` constraint. |
 | `jit_moe_vllm_w4a8.py` | JIT config tuner for the per-row W4A8 kernel. Sweeps `(block_m, block_n, warp_n, stages)` per batch size and writes `configs/moe_jit_{E}_{N}_{K}_w4a8.json`. |
 | `test/test_moe_correctness_w4a8.py` | Correctness test for the W4A8 kernel vs a pure-PyTorch fp32 reference (with simulated fp8 quantization). Sweeps several shapes × tile configs. |
 | `test/test_moe_performance_w4a8.py` | Performance test for the W4A8 kernel using the best tile per batch size from `configs/moe_jit_{E}_{N}_{K}_w4a8.json`. |
@@ -201,7 +200,7 @@ bn = local_conf["block_n"]
 wn = local_conf["warp_n"]
 stages = local_conf["stages"]
 
-# Per-token fp8 quant of activations (matches AlphaMoeW4A8Method.apply):
+# Per-token fp8 quant of activations:
 x_fp = hidden_states.float()
 A_scale = (x_fp.abs().amax(dim=-1).clamp(min=1e-12) / 448.0).to(torch.float32)
 A = (x_fp / A_scale.unsqueeze(-1)).to(torch.float8_e4m3fn)
