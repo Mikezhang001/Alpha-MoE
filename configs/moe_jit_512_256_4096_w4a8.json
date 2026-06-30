@@ -1,0 +1,394 @@
+{
+    "1": {
+        "avg_us": 59.100800193846226,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "2": {
+        "avg_us": 60.046400129795074,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "3": {
+        "avg_us": 60.974400117993355,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "4": {
+        "avg_us": 61.623999662697315,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "5": {
+        "avg_us": 61.812800355255604,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "6": {
+        "avg_us": 61.14079970866442,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "7": {
+        "avg_us": 60.96639987081289,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "8": {
+        "avg_us": 56.001600064337254,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "10": {
+        "avg_us": 56.00479990243912,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "12": {
+        "avg_us": 57.16000068932772,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "14": {
+        "avg_us": 57.561599649488926,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "16": {
+        "avg_us": 57.26560018956661,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "20": {
+        "avg_us": 57.67520032823086,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "24": {
+        "avg_us": 58.59199948608875,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "28": {
+        "avg_us": 64.2336007207632,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "32": {
+        "avg_us": 82.43680000305176,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "40": {
+        "avg_us": 98.17600026726723,
+        "block_m": 24,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "48": {
+        "avg_us": 105.31519949436188,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "56": {
+        "avg_us": 105.04480041563511,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "64": {
+        "avg_us": 105.78879900276661,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "80": {
+        "avg_us": 128.58560010790825,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "96": {
+        "avg_us": 150.33600106835365,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "112": {
+        "avg_us": 151.12319886684418,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "128": {
+        "avg_us": 164.57919999957085,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "160": {
+        "avg_us": 187.4496005475521,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "192": {
+        "avg_us": 198.3072005212307,
+        "block_m": 8,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "224": {
+        "avg_us": 212.10400089621544,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "256": {
+        "avg_us": 213.5359987616539,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "320": {
+        "avg_us": 237.79040053486824,
+        "block_m": 24,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "384": {
+        "avg_us": 259.3728005886078,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "448": {
+        "avg_us": 260.9136015176773,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "512": {
+        "avg_us": 264.1551986336708,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "640": {
+        "avg_us": 290.23360162973404,
+        "block_m": 16,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "768": {
+        "avg_us": 295.2528014779091,
+        "block_m": 24,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "896": {
+        "avg_us": 314.2127990722656,
+        "block_m": 32,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "1024": {
+        "avg_us": 316.72640293836594,
+        "block_m": 32,
+        "block_n": 32,
+        "stages": 5,
+        "warp_n": 8
+    },
+    "1280": {
+        "avg_us": 341.41919761896133,
+        "block_m": 40,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "1536": {
+        "avg_us": 351.9343987107277,
+        "block_m": 32,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "1792": {
+        "avg_us": 381.67519867420197,
+        "block_m": 40,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "2048": {
+        "avg_us": 400.5871996283531,
+        "block_m": 48,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "2560": {
+        "avg_us": 418.3615982532501,
+        "block_m": 32,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "3072": {
+        "avg_us": 465.46879559755325,
+        "block_m": 40,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "3584": {
+        "avg_us": 476.5840023756027,
+        "block_m": 48,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "4096": {
+        "avg_us": 520.0847953557968,
+        "block_m": 56,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "5120": {
+        "avg_us": 565.9600019454956,
+        "block_m": 56,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "6144": {
+        "avg_us": 672.4655985832214,
+        "block_m": 72,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "7168": {
+        "avg_us": 740.7535970211029,
+        "block_m": 80,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "8192": {
+        "avg_us": 831.902402639389,
+        "block_m": 72,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "9216": {
+        "avg_us": 923.4400004148483,
+        "block_m": 72,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "10240": {
+        "avg_us": 1030.1503956317902,
+        "block_m": 80,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "11264": {
+        "avg_us": 1096.9695925712585,
+        "block_m": 64,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "12288": {
+        "avg_us": 1200.6384015083313,
+        "block_m": 64,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "13312": {
+        "avg_us": 1262.6720070838928,
+        "block_m": 72,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "14336": {
+        "avg_us": 1347.8048086166382,
+        "block_m": 64,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "15360": {
+        "avg_us": 1430.131196975708,
+        "block_m": 64,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    },
+    "16384": {
+        "avg_us": 1513.3152067661285,
+        "block_m": 64,
+        "block_n": 32,
+        "stages": 4,
+        "warp_n": 8
+    }
+}
