@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+*.so
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Editor
+.vscode/
+.idea/
+*.swp
