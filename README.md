@@ -114,6 +114,27 @@ And run the MoE model with
 ALPHA_MOE_CONFIG=moe_jit.json python -m sglang.launch_server ...
 ```
 
+## Usage inside vLLM
+
+Alpha-MoE plugs into vLLM as a general-plugin that overrides
+`CompressedTensorsW4A8Fp8MoEMethod` for the `int4×fp8` scheme. This works
+around vLLM cutlass W4A8's `intermediate_size_per_partition % 256 == 0`
+assertion, enabling models where per-partition I is 128 (e.g.
+Qwen3.5-MoE at TP=8, I=1024/8=128).
+
+One-shot install (auto-discovers venv, builds `.so` to
+`~/.cache/alpha-moe/<abi-tag>/`, generates + pip-installs the vLLM plugin
+shim, and prints the env vars to export):
+
+```
+bash install_alpha_moe_for_vllm.sh
+```
+
+If you suspect a layout / dequant bug in the integration, dump a layer's
+kernel-format weights from vLLM at load time and cross-check against the
+pure-PyTorch reference with `test/verify_dump_vs_reference.py` (see the
+script's docstring for the full workflow).
+
 # W4A8 variant
 
 In addition to the W8A8 kernel, Alpha-MoE provides a **W4A8** variant where both the Up and Down projection weights are stored as INT4 (packed 2 nibbles per `uint8`) and dequantized to FP8 on the fly inside the kernel, while activations stay in FP8. The torch binding and its interface live alongside the W8A8 one in `alpha_moe_ops.py`:
