@@ -123,12 +123,18 @@ assertion, enabling models where per-partition I is 128 (e.g.
 Qwen3.5-MoE at TP=8, I=1024/8=128).
 
 One-shot install (auto-discovers venv, builds `.so` to
-`~/.cache/alpha-moe/<abi-tag>/`, generates + pip-installs the vLLM plugin
-shim, and prints the env vars to export):
+`$ALPHA_MOE_BUILD_DIR` — default `~/.cache/alpha-moe/<abi-tag>/`,
+generates the vLLM plugin shim under `$BUILD_DIR/_plugin_pkg/` and
+pip-installs it editable into the venv, then prints the env vars to
+export):
 
 ```
 bash install_alpha_moe_for_vllm.sh
 ```
+
+Set `ALPHA_MOE_BUILD_DIR=/path/to/dir` before running to relocate the
+build tree (both the install script and any launcher that later loads
+the plugin must agree on this path).
 
 If you suspect a layout / dequant bug in the integration, dump a layer's
 kernel-format weights from vLLM at load time and cross-check against the

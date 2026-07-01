@@ -18,9 +18,9 @@
 #   $HOME/.cache/alpha-moe/<abi-tag>/
 #     ├── alpha_moe*.so
 #     ├── alpha_moe_python/   configs/   csrc/    (rsync 自 SRC_DIR)
-#     └── alpha_moe_vllm_plugin/                  (本脚本生成)
-#         ├── pyproject.toml
-#         └── alpha_moe_vllm_plugin/__init__.py
+#     └── _plugin_pkg/                            (本脚本生成, 下划线前缀
+#         ├── pyproject.toml                       避免被 python 当命名空间
+#         └── alpha_moe_vllm_plugin/__init__.py    包与 venv editable 冲突)
 #
 # 用法:
 #   bash install_alpha_moe_for_vllm.sh                    # 一键跑
@@ -116,14 +116,20 @@ print(f'py{v.major}{v.minor}-torch{torch.__version__.split(\"+\")[0]}-cxx{abi}-c
 log "venv ABI tag: ${_ABI_TAG}"
 
 ALPHA_MOE_BUILD_DIR=${ALPHA_MOE_BUILD_DIR:-${HOME}/.cache/alpha-moe/${_ABI_TAG}}
-PLUGIN_DIR="${ALPHA_MOE_BUILD_DIR}/alpha_moe_vllm_plugin"
+# 关键: PLUGIN_DIR 目录名必须避开 "alpha_moe_vllm_plugin" (真 package 名),
+# 否则 launcher 将 BUILD_DIR 加到 PYTHONPATH 后, python 会把这个不含
+# __init__.py 的子目录当作命名空间包, shadow 掉 venv 里 editable 安装的
+# 真 package, 导致 vllm plugin loader 报
+# "module 'alpha_moe_vllm_plugin' has no attribute 'register'".
+# 用下划线前缀命名, python 不会视其为合法顶层 package。
+PLUGIN_DIR="${ALPHA_MOE_BUILD_DIR}/_plugin_pkg"
 log "ALPHA_MOE_BUILD_DIR=${ALPHA_MOE_BUILD_DIR}"
 
 # ---------- 5. 同步源码到 BUILD_DIR ----------
 # 首次和增量都走同一套 rsync 白名单, 保证只带源码不带:
 #   .git/           (共享 SRC 时可能几百 MB)
 #   build/ *.so *.egg-info/  (SRC 里若有污染, 也不带过来)
-#   alpha_moe_vllm_plugin/   (保护后面第 6 步生成的 shim)
+#   _plugin_pkg/    (保护后面第 6 步生成的 shim; 也顺带排除同名旧目录)
 mkdir -p "${ALPHA_MOE_BUILD_DIR}"
 if command -v rsync >/dev/null 2>&1; then
   if [[ -z "$(ls -A "${ALPHA_MOE_BUILD_DIR}" 2>/dev/null)" ]]; then
@@ -138,7 +144,7 @@ if command -v rsync >/dev/null 2>&1; then
     --include='LICENSE' --include='README*' \
     --exclude='build/' --exclude='__pycache__/' --exclude='*.so' \
     --exclude='*.egg-info/' --exclude='.git/' \
-    --exclude='alpha_moe_vllm_plugin/' \
+    --exclude='_plugin_pkg/' --exclude='alpha_moe_vllm_plugin/' \
     --exclude='*' \
     "${ALPHA_MOE_SRC_DIR}/" "${ALPHA_MOE_BUILD_DIR}/"
 else
@@ -314,7 +320,7 @@ cat <<EOF
 安装完成. 所有产物统一在: ${ALPHA_MOE_BUILD_DIR}
   ├── alpha_moe*.so
   ├── alpha_moe_python/  configs/  csrc/
-  └── alpha_moe_vllm_plugin/   (pip install -e 已装到 venv)
+  └── _plugin_pkg/   (pip install -e 已装到 venv 为 alpha_moe_vllm_plugin)
 
 启动 vllm serve 前 export:
 
